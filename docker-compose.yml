@@ -1,0 +1,15 @@
+# Any VPS: `docker compose up -d`
+# Inventory survives restarts because .data is a named volume.
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.local
+    volumes:
+      - mcs-data:/app/.data
+
+volumes:
+  mcs-data:

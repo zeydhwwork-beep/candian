@@ -1,0 +1,22 @@
+# Render blueprint — one click from a Git repo.
+#
+# The disk is not optional: inventory lives in .data/db.json, and without a
+# persistent volume every deploy wipes it. Disks require a paid instance type
+# on Render (Starter and up).
+services:
+  - type: web
+    name: my-canadian-stock
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: KEEPA_API_KEY
+        sync: false # prompted at deploy time, never committed
+      - key: KEEPA_DOMAIN
+        value: "6"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+    disk:
+      name: data
+      mountPath: /app/.data
+      sizeGB: 1
